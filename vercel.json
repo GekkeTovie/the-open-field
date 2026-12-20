@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30,
+      "includeFiles": "data/seed.json"
+    }
+  },
+  "rewrites": [
+    { "source": "/benchmark.json", "destination": "/api/benchmark" }
+  ]
+}
