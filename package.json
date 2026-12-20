@@ -1,0 +1,16 @@
+{
+  "name": "the-open-field",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Open Field: open benchmark for the free models of Freebuff, with an upload form and a Vercel API.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench:import": "node scripts/bench-import.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}
