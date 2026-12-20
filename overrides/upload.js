@@ -6,6 +6,13 @@
   const status = document.getElementById('upload-status');
   const button = form.querySelector('button[type="submit"]');
   const input = form.querySelector('input[type="file"]');
+  const revision = document.getElementById('dataset-revision');
+  if (revision) {
+    fetch('/api/benchmark', { cache: 'no-store' }).then(r => r.json()).then(d => {
+      const rev = d.revision || 1;
+      revision.textContent = `Dataset revision ${rev} · last updated ${d.meta?.lastUpdated || 'unknown'}${d.meta?.lastUpload ? ' · last upload ' + d.meta.lastUpload.rows + ' row(s)' : ''}`;
+    }).catch(() => {});
+  }
   const say = (text, kind) => {
     status.textContent = text;
     status.className = 'upload-status' + (kind ? ' is-' + kind : '');
